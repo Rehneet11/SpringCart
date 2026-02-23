@@ -1,5 +1,6 @@
 package com.example.ecommerce.gateway;
 
+import com.example.ecommerce.Mappers.CategoryCoverter;
 import com.example.ecommerce.dto.CategoryDTO;
 import com.example.ecommerce.gateway.api.IFakeStoreCategoryApi;
 import org.springframework.stereotype.Component;
@@ -21,10 +22,6 @@ public class FakeStoreCategoryGateway implements ICategoryGateway {
         if(response==null){
             throw new IOException("Failed to Fetch");
         }
-        return response.stream()
-                .map(category -> CategoryDTO.builder().
-                        name(category).
-                        build())
-                .toList();
+        return CategoryCoverter.convertFSDTOtoCategoryDTO(response);
     }
 }

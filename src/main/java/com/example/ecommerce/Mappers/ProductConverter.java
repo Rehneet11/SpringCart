@@ -1,15 +1,13 @@
-package com.example.ecommerce.gateway;
+package com.example.ecommerce.Mappers;
 
 import com.example.ecommerce.dto.FakeStoreProductResponseDTO;
 import com.example.ecommerce.dto.ProductDTO;
-import lombok.SneakyThrows;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
 import java.util.List;
 
 @Component
-class ProductConverter{
+public class ProductConverter{
     public ProductDTO convertToProductDto(FakeStoreProductResponseDTO response){
         return ProductDTO.builder()
                 .id(response.getId())

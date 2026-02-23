@@ -1,5 +1,6 @@
 package com.example.ecommerce.gateway;
 
+import com.example.ecommerce.Mappers.ProductConverter;
 import com.example.ecommerce.dto.FakeStoreProductResponseDTO;
 import com.example.ecommerce.dto.ProductDTO;
 import com.example.ecommerce.gateway.api.IFakeStoreProductApi;

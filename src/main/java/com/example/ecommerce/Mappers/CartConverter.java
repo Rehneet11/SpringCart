@@ -1,4 +1,4 @@
-package com.example.ecommerce.gateway;
+package com.example.ecommerce.Mappers;
 
 import com.example.ecommerce.dto.CartDTO;
 import com.example.ecommerce.dto.FakeStoreCartResponseDTO;
