@@ -8,10 +8,15 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class ProductDTO {
-    private int id;
-    private String title;
-    private float price;
+    private String image;
+    private String color;
+    private int price;
     private String description;
-
-
+    private int discount;
+    private String model;
+    private Long id;
+    private String title;
+    private String category;
+    private String brand;
+    private boolean popular;
 }

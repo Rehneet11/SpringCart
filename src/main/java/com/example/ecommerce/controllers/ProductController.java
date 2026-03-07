@@ -3,10 +3,8 @@ package com.example.ecommerce.controllers;
 
 import com.example.ecommerce.dto.ProductDTO;
 import com.example.ecommerce.services.IProductService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 
@@ -23,5 +21,10 @@ public class ProductController {
     @GetMapping("/{id}")
     public ProductDTO getProduct(@PathVariable Long id) throws IOException {
         return this.productService.getProductById(id);
+    }
+
+    @PostMapping("")
+    public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO dto){
+        return ResponseEntity.ok(productService.createProduct(dto));
     }
 }
