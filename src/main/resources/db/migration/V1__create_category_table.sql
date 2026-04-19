@@ -1,0 +1,7 @@
+CREATE TABLE category(
+   id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   name varchar(255) not null,
+   description varchar(255),
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

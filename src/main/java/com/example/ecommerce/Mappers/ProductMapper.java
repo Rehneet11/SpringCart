@@ -1,6 +1,8 @@
 package com.example.ecommerce.Mappers;
 
 import com.example.ecommerce.dto.ProductDTO;
+import com.example.ecommerce.dto.ProductWithCategoryDTO;
+import com.example.ecommerce.entity.Category;
 import com.example.ecommerce.entity.Product;
 
 public class ProductMapper {
@@ -12,7 +14,7 @@ public class ProductMapper {
                 .image(product.getImage())
                 .model(product.getModel())
                 .brand(product.getBrand())
-                .category(product.getCategory())
+                .categoryId(product.getCategory().getId())
                 .color(product.getColor())
                 .price(product.getPrice())
                 .popular(product.isPopular())
@@ -20,7 +22,7 @@ public class ProductMapper {
                 .build();
     }
 
-    public static Product toEntity(ProductDTO dto){
+    public static Product toEntity(ProductDTO dto, Category category){
         return Product.builder()
                 .discount(dto.getDiscount())
                 .image(dto.getImage())
@@ -30,8 +32,23 @@ public class ProductMapper {
                 .title(dto.getTitle())
                 .color(dto.getColor())
                 .brand(dto.getBrand())
-                .category(dto.getCategory())
+                .category(category)
                 .description(dto.getDescription())
+                .build();
+    }
+    public static ProductWithCategoryDTO toProductWithCategoryDTO(Product product){
+        return ProductWithCategoryDTO.builder()
+                .id(product.getId())
+                .discount(product.getDiscount())
+                .image(product.getImage())
+                .model(product.getModel())
+                .popular(product.isPopular())
+                .price(product.getPrice())
+                .title(product.getTitle())
+                .color(product.getColor())
+                .brand(product.getBrand())
+                .category(CategoryMapper.toDto(product.getCategory()))
+                .description(product.getDescription())
                 .build();
     }
 }
